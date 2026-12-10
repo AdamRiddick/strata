@@ -118,22 +118,22 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 
 | Practice | Status | Evidence |
 |---|---|---|
-| Unit testing | Planned | — |
+| Unit testing | Demonstrated | [Liveness behaviour test](tests/Strata.UnitTests/Operations/LivenessEndpointTests.cs), [test command](CONTRIBUTING.md#format-and-test) |
 | Test doubles and mocking | Planned | — |
-| Integration testing | Planned | — |
+| Integration testing | Demonstrated | [PostgreSQL transaction test](tests/Strata.IntegrationTests/Persistence/PostgreSqlTransactionTests.cs), [test command](CONTRIBUTING.md#format-and-test) |
 | API testing | Planned | — |
 | Behaviour-driven acceptance criteria | Planned | — |
 | Acceptance testing | Planned | — |
 | Contract testing | Planned | — |
 | End-to-end testing | Planned | — |
-| Architecture testing | Planned | — |
+| Architecture testing | Demonstrated | [Assembly and NuGet dependency checks](tests/Strata.UnitTests/Architecture/DependencyBoundaryTests.cs), [test command](CONTRIBUTING.md#format-and-test) |
 | Performance testing | Planned | — |
 | Microbenchmarking | Planned | — |
 | Mutation testing | Planned | — |
 | Property-based testing | Planned | — |
 | Resilience testing | Planned | — |
 | Regression testing | Planned | — |
-| Static code analysis | Planned | — |
+| Static code analysis | Demonstrated | [Build analysers](Directory.Build.props), [format rules](.editorconfig), [verification commands](CONTRIBUTING.md#format-and-test) |
 | Code coverage | Planned | — |
 | Accessibility testing | Planned | — |
 

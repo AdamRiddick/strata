@@ -3,4 +3,8 @@
     <Project Path="src/Strata.Api/Strata.Api.csproj" />
     <Project Path="src/Strata.Operations/Strata.Operations.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Strata.IntegrationTests/Strata.IntegrationTests.csproj" />
+    <Project Path="tests/Strata.UnitTests/Strata.UnitTests.csproj" />
+  </Folder>
 </Solution>

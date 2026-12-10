@@ -14,6 +14,19 @@ dotnet run --project src/Strata.Api --no-build --configuration Release --urls ht
 
 In a second terminal run `curl -fsS http://127.0.0.1:5080/health/live`. It should return `Healthy`. Liveness checks only whether the process serves HTTP.
 
+## Format and test
+
+Use [.editorconfig](.editorconfig) for formatting. [Directory.Build.props](Directory.Build.props) enables the SDK analysers and treats warnings as build errors. After the locked Release restore and build, run the formatting check and test suite.
+
+```sh
+dotnet format Strata.slnx --verify-no-changes --no-restore
+dotnet test --solution Strata.slnx --no-build --configuration Release
+```
+
+Keep unit tests grouped by feature and put dependency checks in the unit project's `Architecture` folder. Test observable behaviour and name each test for the outcome it verifies. Run the unit and architecture tests on their own with `dotnet test --project tests/Strata.UnitTests/Strata.UnitTests.csproj --no-build --configuration Release`.
+
+Integration tests start disposable PostgreSQL 18 containers on available ports. Start a Docker-compatible engine and confirm that `docker info` reaches it before running the full suite.
+
 ## Spec Kit setup
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.11 or later, Git and the [Codex CLI](https://github.com/openai/codex). Use Bash for the checked-in scripts.
