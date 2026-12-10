@@ -1,0 +1,47 @@
+# Contributing to Strata
+
+The [constitution](.specify/memory/constitution.md) sets mandatory principles. [Open issues and milestones](https://github.com/AdamRiddick/strata/issues/1) track delivery. [ADR-001](docs/adr/001-specification-driven-development.md) records the rationale for Spec Kit and living specifications.
+
+## Spec Kit setup
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.11 or later, Git and the [Codex CLI](https://github.com/openai/codex). Use Bash for the checked-in scripts.
+
+```sh
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.5.0
+specify version
+specify integration status
+```
+
+If `specify` is outside your PATH, run `uv tool update-shell` and open a new shell. A clone already contains the official Codex skills and shared files under their upstream [MIT licence](.specify/LICENSE.spec-kit). Start Codex at the repository root and invoke the `$speckit-…` skills individually so the approval and review steps stay explicit. For first-time bootstrapping only, the original command was `specify init --here --force --non-interactive --integration codex --script sh`. For upgrades, use the [upstream upgrade process](https://github.github.com/spec-kit/upgrade.html) and review the generated changes.
+
+## Engineering lifecycle
+
+| Stage | Required work |
+| --- | --- |
+| Discover → Refine | A human owns priorities and milestones. Agents can research needs, propose stories, identify risks and refine acceptance criteria. Track the outcome, scope, acceptance criteria and milestone on a GitHub issue. Record decisions there or link to the authoritative document. |
+| Specify → Approve | For a new capability, use `$speckit-specify` to create `spec.md`. For an existing capability, update its living specification in place. Include user stories and verifiable acceptance scenarios. Obtain and record human approval of the revised contract before planning. |
+| Plan → Approve | Use `$speckit-plan` to develop `plan.md` and any necessary design artefacts. Identify tests, security and organisation isolation risks, deployment and rollback requirements, and significant decisions. Obtain and record human approval of the technical design and any new or amended ADRs before deriving implementation tasks. |
+| Tasks → Implement | Use `$speckit-tasks` to derive `tasks.md` from the approved scope. Check for contradictions across the artefacts. A single agent implements the increment with `$speckit-implement` or normal repository tools, including appropriate tests and documentation. Escalate changes to approved intent or design for renewed approval. |
+| Verify → Review | Run applicable automated tests and checks, inspect the diff, and record commands, results and gaps in the pull request. A separate agent session reviews the diff against the issue, approvals, specifications, constitution and verification evidence. Address findings and re-run affected checks. A human makes the merge decision. |
+| Merge → Deploy → Observe | A human approves and merges through the pull request after required checks pass. Use the approved delivery path, verify rollout health and rollback readiness, and observe service behaviour against the release criteria. Record results and follow up on regressions. |
+
+Record approvals on the linked issue or pull request. `$speckit-clarify`, `$speckit-checklist`, `$speckit-analyze` and `$speckit-converge` are optional aids. They can help resolve ambiguity, review requirements, find inconsistencies or check completeness. Human approvals, verification and separate review still apply.
+
+## Updating a capability
+
+Keep the existing `specs/<capability>/spec.md` and edit the affected stories, requirements and acceptance scenarios. Avoid running `$speckit-specify` on the existing directory because its scaffolding step seeds `spec.md` from the template. Select the existing directory for downstream skills. In Bash, for example, launch `SPECIFY_FEATURE_DIRECTORY=specs/001-example codex` with the actual path substituted. Alternatively set `feature_directory` in the checkout-local `.specify/feature.json`. Changing the Git branch alone does not change this selection.
+
+Keep the current plan and task list alongside the capability spec. Update or regenerate them for the approved increment and check them against the revised specification. Earlier versions remain in Git. Core Spec Kit reports inconsistencies but leaves reconciliation to the contributor. See [upstream guidance on evolving specs](https://github.github.com/spec-kit/how-to/evolving-specs.html).
+
+## Branches, decisions and evidence
+
+- Start a short-lived branch from current `main` for a bounded change. Use a descriptive branch name such as `docs/spec-kit-foundation`. Open a pull request against `main` that links the issues, approved artefacts and verification results. Preserve approvals and review findings in GitHub.
+- Write significant decisions in `docs/adr/` with status, context, decision and consequences. Check existing files and reserved IDs in the backlog. Use **Proposed** until a human approves, then **Accepted**. Link superseding decisions and keep earlier records.
+- Assess dependency compatibility under [ADR-002](docs/adr/002-licensing-strategy.md). Review changes for cross-organisation access, unsafe configuration handling and other risks applicable to the change. Add appropriate unit, integration or acceptance tests and include regression tests for defects where feasible.
+- Update [EVIDENCE.md](EVIDENCE.md#maintaining-this-catalogue) when there is new evidence. Link the implementation and verification and use the catalogue's status definitions.
+
+## Defects and failed checks
+
+Log defects with expected behaviour, actual behaviour and reproduction evidence. If the approved contract still holds, fix the defect and verify the affected behaviour. If intent or significant design changes, return to the relevant approval step. Escalate conflicting requirements, security concerns or scope changes to a maintainer. Use a private reporting channel for sensitive details.
+
+CI, branch protection and automated deployment are planned in [#16](https://github.com/AdamRiddick/strata/issues/16), [#17](https://github.com/AdamRiddick/strata/issues/17) and [#20](https://github.com/AdamRiddick/strata/issues/20). Until they are available, record applicable local checks in the pull request and identify unavailable checks. When a check fails, diagnose and correct it before merging. If a rollout fails, stop progression, follow the approved recovery or rollback plan, verify service health and record the incident. Escalate failures you cannot resolve within scope.

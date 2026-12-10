@@ -204,9 +204,10 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 |---|---|---|
 | AI-assisted product discovery | Planned | — |
 | Agentic software engineering | Planned | — |
-| Specification-driven development | Planned | — |
-| Engineering constitution | Planned | — |
-| Persistent agent instructions | Planned | — |
+| Specification-driven development | Planned | [Workflow decision](docs/adr/001-specification-driven-development.md) |
+| Spec Kit with Codex | Demonstrated | [Integration configuration](.specify/integration.json), [workflow verification](docs/spec-kit-verification.md) |
+| Engineering constitution | Demonstrated | [Constitution](.specify/memory/constitution.md), [loaded during planning](docs/spec-kit-verification.md) |
+| Persistent agent instructions | Demonstrated | [Agent instructions](AGENTS.md), [Codex verification](docs/spec-kit-verification.md) |
 | Requirements engineering | Planned | — |
 | Requirements traceability | Planned | — |
 | Human-in-the-loop governance | Planned | — |
