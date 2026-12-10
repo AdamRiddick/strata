@@ -126,7 +126,7 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Acceptance testing | Planned | — |
 | Contract testing | Planned | — |
 | End-to-end testing | Planned | — |
-| Architecture testing | Demonstrated | [Assembly dependency checks](tests/Strata.UnitTests/Architecture/AssemblyDependenciesTests.cs), [test command](CONTRIBUTING.md#format-and-test) |
+| Architecture testing | Demonstrated | [Assembly and NuGet dependency checks](tests/Strata.UnitTests/Architecture/DependencyBoundaryTests.cs), [test command](CONTRIBUTING.md#format-and-test) |
 | Performance testing | Planned | — |
 | Microbenchmarking | Planned | — |
 | Mutation testing | Planned | — |

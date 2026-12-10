@@ -6,10 +6,21 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <OperationsProject>../../src/Strata.Operations/Strata.Operations.csproj</OperationsProject>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="xunit.v3" Version="4.0.4" />
     <ProjectReference Include="../../src/Strata.Api/Strata.Api.csproj" />
-    <ProjectReference Include="../../src/Strata.Operations/Strata.Operations.csproj" />
+    <ProjectReference Include="$(OperationsProject)" />
   </ItemGroup>
+  <Target Name="IncludeOperationsDependencyGraph" AfterTargets="AssignTargetPaths">
+    <MSBuild Projects="$(OperationsProject)" Targets="GetResolvedDependencyGraph">
+      <Output TaskParameter="TargetOutputs" ItemName="_OperationsDependencyGraph" />
+    </MSBuild>
+    <ItemGroup>
+      <ContentWithTargetPath Include="@(_OperationsDependencyGraph)"
+                             TargetPath="Strata.Operations.project.assets.json"
+                             CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
 </Project>
