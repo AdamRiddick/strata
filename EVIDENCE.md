@@ -18,8 +18,8 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 
 | Practice | Status | Evidence |
 |---|---|---|
-| Modular monolith | Planned | — |
-| Vertical slice architecture | Planned | — |
+| Modular monolith | Planned | [Architecture decision](docs/adr/006-modular-monolith-and-vertical-slices.md), [buildable scaffold](Strata.slnx) |
+| Vertical slice architecture | Planned | [Liveness slice](src/Strata.Operations/Liveness/LivenessEndpoint.cs), [smoke check](CONTRIBUTING.md#build-and-smoke-test) |
 | Domain-driven design | Planned | — |
 | SOLID principles | Planned | — |
 | Dependency inversion | Planned | — |
@@ -194,7 +194,7 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 |---|---|---|
 | Organisation-level multi-tenancy | Planned | — |
 | Organisation onboarding | Planned | — |
-| Organisation isolation | Planned | — |
+| Organisation isolation | Planned | [Organisation boundary](docs/adr/006-modular-monolith-and-vertical-slices.md#decision) |
 | Resource quotas | Planned | — |
 | Noisy neighbour mitigation | Planned | — |
 
