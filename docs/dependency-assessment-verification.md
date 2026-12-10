@@ -1,12 +1,12 @@
 # Dependency assessment verification
 
-Verified on 10 December 2026 in disposable projects using .NET SDK 10.0.401 and NuGet License Utility 4.0.19. The assessed versions are listed in [ADR-005](adr/005-foundational-technology-stack.md).
+Verified on 10 December 2026 in disposable projects using .NET SDK 10.0.401 and [NuGet License Utility 4.0.19](https://www.nuget.org/packages/nuget-license/4.0.19), an Apache-2.0 tool for local checks and planned CI enforcement. The assessed versions are listed in [ADR-005](adr/005-foundational-technology-stack.md).
 
 | Check | Observed result |
 | --- | --- |
 | Runtime and test tooling | An empty ASP.NET Core project built. Two xUnit tests passed under Microsoft Testing Platform 2.5.3. They exercised FluentValidation rules, verified the EF Core PostgreSQL provider loaded, and confirmed the Testcontainers PostgreSQL module was present. |
 | Accepted licence set | Locked restore and the [policy check](dependency-policy.md#check-automatically) succeeded. The licence report matched the resolved graph of 5 direct and 40 transitive NuGet packages. The report contained 33 MIT, 10 Apache-2.0 and 2 PostgreSQL entries. |
-| Fresh reports and failure handling | Two successful runs produced separate directories with complete reports. A forced locked-restore failure stopped before creating a report directory. A failing scan exited without printing a successful report location. |
+| Fresh reports and failure handling | Two successful runs produced separate directories with complete reports. A forced locked-restore failure stopped before creating a report directory. A failing scan exited without printing a successful report location. The check rejected an empty allowlist and simulated scanner successes with reported errors or a missing runtime-specific package. |
 | Disallowed transitive licence | Removing `PostgreSQL` from a temporary allowlist made the scanner fail and report both the direct EF provider and the transitive Npgsql driver. |
 | Missing licence metadata | A synthetic package with no declared licence made the scanner fail with a missing licence error. |
 | MediatR terms | Checked the packaged Apache-2.0 declaration in 12.5.0 and the licence files shipped in 13.0.0 and 15.0.0. See [ADR-005](adr/005-foundational-technology-stack.md#decision) for the selection. |

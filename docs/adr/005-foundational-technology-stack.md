@@ -22,4 +22,4 @@ Use the following baseline. Versions are the candidates assessed on 10 December 
 
 ## Consequences
 
-Direct handlers keep the initial slices simple. Add cross-cutting behaviour through framework features when needed. Keep EF Core, its provider and the server on compatible supported releases. Review generated migrations and verify organisation isolation in the architecture and test foundation work. Container-backed tests need a Docker-compatible runtime. The [assessment record](../dependency-assessment-verification.md) distinguishes the verified package graph and smoke tests from database and CI verification.
+Direct handlers keep the initial slices simple. Add cross-cutting behaviour through framework features when needed. Keep EF Core, its provider and the server on compatible supported releases. Review generated migrations and verify organisation isolation in the architecture and test foundation work. Container-backed tests need a Docker-compatible runtime. The [assessment record](../dependency-assessment-verification.md) distinguishes the verified package graph and smoke tests from application integration and CI enforcement.
