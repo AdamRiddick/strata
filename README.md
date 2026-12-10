@@ -23,19 +23,22 @@ Strata is for developers and operators of multi-tenant SaaS applications. It aim
 - Safe by default.
 - Tenant-aware.
 - Operationally resilient.
-- Independently self-hostable.
-- Cloud-friendly with no required cloud provider.
+- SaaS-first, with independent self-hosting as a supported alternative.
+- Cloud-portable core, with hosting-specific integrations at the deployment boundary.
 
 ## MVP scope
 
-The MVP will support this workflow on a self-hosted Strata instance:
+Strata will run primarily as a managed SaaS on Azure. Independent self-hosting will be supported without requiring Azure or the hosted service. Strata will use its own hosted platform to manage configuration for its services.
 
-1. An operator registers one application and environment with two tenants.
-2. The operator defines a typed configuration value, sets an environment default and overrides it for one tenant. Strata validates the values before the operator publishes an immutable revision.
-3. The application reads the published configuration through the API for each tenant. One tenant receives the override and the other inherits the default. The application can pick up the change without a redeploy.
-4. If the change causes a problem, the operator restores a previously published revision from history. Subsequent API reads return the restored values.
+A Strata customer is an **organisation** with an isolated workspace for its applications, environments and configuration. **Application tenants** are the organisation's own customers or accounts that receive tenant-specific configuration. Organisation-level multi-tenancy is part of the MVP from the outset.
 
-Managed hosting and multi-region operation are outside the MVP scope. We plan to use Strata in our own applications to validate configuration delivery and operational workflows before a broader release.
+### Configuration workflow
+
+1. An operator sets up one application, one environment and two application tenants in their organisation. They define a typed default, validate it and publish revision 1. The application reads the default for both tenants through the API.
+2. The operator adds an override for one tenant, validates it and publishes revision 2. The application reads the new override for that tenant and the original default for the other, without a redeploy.
+3. The operator rolls back by publishing revision 3 with revision 1's values. API reads for both tenants return the original default, verifying that the previous behaviour is restored. All three revisions remain immutable in history.
+
+Billing, subscription management and multi-region deployments are outside the MVP. See [ADR-003](docs/adr/003-saas-first-deployment.md) for the deployment decision and trade-offs.
 
 ## Development status
 

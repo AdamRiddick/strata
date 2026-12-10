@@ -58,6 +58,8 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Relational data modelling | Planned | — |
 | Object-relational mapping | Planned | — |
 | Database migrations | Planned | — |
+| Backwards-compatible database migrations | Planned | — |
+| Expand-and-contract migrations | Planned | — |
 | Transaction management | Planned | — |
 | Optimistic concurrency | Planned | — |
 | Immutable revisions | Planned | — |
@@ -65,8 +67,8 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Referential integrity | Planned | — |
 | Indexing and query optimisation | Planned | — |
 | Schema evolution | Planned | — |
-| Tenant data isolation | Planned | — |
-| Data retention | Planned | — |
+| Application-tenant data isolation | Planned | — |
+| Tenant data lifecycle management (including retention and deletion) | Planned | — |
 
 ## Distributed systems and resilience
 
@@ -98,7 +100,7 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Policy-based authorisation | Planned | — |
 | Role-based access control | Planned | — |
 | Least privilege | Planned | — |
-| Tenant isolation | Planned | — |
+| Application-tenant isolation | Planned | — |
 | Secrets management | Planned | — |
 | Encryption in transit | Planned | — |
 | Encryption at rest | Planned | — |
@@ -155,6 +157,11 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Branch protection | Planned | — |
 | Automated quality gates | Planned | — |
 | Deployment smoke testing | Planned | — |
+| Deployment health gates | Planned | — |
+| Rolling deployments | Planned | — |
+| Connection draining | Planned | — |
+| Zero-downtime deployments | Planned | — |
+| Automated availability verification during deployments | Planned | — |
 | Deployment rollback | Planned | — |
 | Environment isolation | Planned | — |
 | Workload identity federation | Planned | — |
@@ -167,6 +174,7 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Distributed tracing | Planned | — |
 | Application metrics | Planned | — |
 | Correlation identifiers | Planned | — |
+| Tenant-aware observability | Planned | — |
 | Health checks | Planned | — |
 | Readiness and liveness probes | Planned | — |
 | Operational dashboards | Planned | — |
@@ -178,6 +186,17 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Operational runbooks | Planned | — |
 | Incident management | Planned | — |
 | Capacity planning | Planned | — |
+| Operational cost management | Planned | — |
+
+## SaaS engineering
+
+| Practice | Status | Evidence |
+|---|---|---|
+| Organisation-level multi-tenancy | Planned | — |
+| Organisation onboarding | Planned | — |
+| Organisation isolation | Planned | — |
+| Resource quotas | Planned | — |
+| Noisy neighbour mitigation | Planned | — |
 
 ## Agentic engineering and governance
 
@@ -218,5 +237,7 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 Evidence must link directly to relevant ADRs, specifications, source code, tests or operational artefacts.
 
 A practice should only be marked as demonstrated once its implementation and verification are available.
+
+For zero-downtime deployments, link measured results from automated API probes under representative load before, during and after a rollout. Record probe coverage, request failures and latency against thresholds defined before the run. Evidence must show zero deployment-induced request failures or interruptions on the measured paths.
 
 Update the relevant rows as part of the change that supplies the evidence. For a practice marked **Not justified**, link to the decision and its rationale. Add or reassess practices as Strata evolves.
