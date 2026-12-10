@@ -48,7 +48,7 @@ Strata is in early development. The capabilities above describe the intended pro
 
 Strata is taking a specification-driven, AI-assisted approach to engineering with human architectural oversight. Automated quality controls are planned.
 
-See the [engineering evidence catalogue](EVIDENCE.md) for engineering practices and their supporting evidence.
+The [contribution workflow](CONTRIBUTING.md) explains how to propose and deliver changes. See the [engineering evidence catalogue](EVIDENCE.md) for engineering practices and their supporting evidence.
 
 ## Licence
 
