@@ -2,6 +2,18 @@
 
 The [constitution](.specify/memory/constitution.md) sets mandatory principles. [Open issues and milestones](https://github.com/AdamRiddick/strata/issues/1) track delivery. [ADR-001](docs/adr/001-specification-driven-development.md) records the rationale for Spec Kit and living specifications.
 
+## Build and smoke test
+
+Use a current patched .NET 10 SDK in the feature band selected by [global.json](global.json). The [architecture ADR](docs/adr/006-modular-monolith-and-vertical-slices.md) shows the project and deployment boundaries.
+
+```sh
+dotnet restore Strata.slnx --locked-mode -p:Configuration=Release
+dotnet build Strata.slnx --no-restore --configuration Release
+dotnet run --project src/Strata.Api --no-build --configuration Release --urls http://127.0.0.1:5080
+```
+
+In a second terminal run `curl -fsS http://127.0.0.1:5080/health/live`. It should return `Healthy`. Liveness checks only whether the process serves HTTP.
+
 ## Spec Kit setup
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.11 or later, Git and the [Codex CLI](https://github.com/openai/codex). Use Bash for the checked-in scripts.
