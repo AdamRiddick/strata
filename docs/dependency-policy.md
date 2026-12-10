@@ -14,16 +14,24 @@ This policy implements [ADR-002](adr/002-licensing-strategy.md) and the proposed
 Use the pinned [NuGet License Utility](../.config/dotnet-tools.json) with the resolved assets from a locked restore. Run the following from the repository root for each project and configuration used to build, test or publish. Use the same restore settings as the corresponding build, including any target framework or runtime identifier that changes package resolution.
 
 ```sh
-project=path/to/project.csproj
-dotnet tool restore
-dotnet restore "$project" --locked-mode -p:Configuration=Release
-dotnet package list --project "$project" --no-restore --include-transitive --format json > dependency-graph.json
-dotnet tool run nuget-license -i "$project" --include-transitive \
-  --allowed-license-types .config/allowed-dependency-licences.json \
-  --output JsonPretty --file-output dependency-licences.json
+(
+  set -eu
+  project=path/to/project.csproj
+  dotnet tool restore
+  dotnet restore "$project" --locked-mode -p:Configuration=Release
+  report_dir=$(mktemp -d "${TMPDIR:-/tmp}/strata-licences.XXXXXXXX")
+  dotnet package list --project "$project" --no-restore --include-transitive --format json \
+    > "$report_dir/dependency-graph.json"
+  dotnet tool run nuget-license -i "$project" --include-transitive \
+    --allowed-license-types .config/allowed-dependency-licences.json \
+    --output JsonPretty --file-output "$report_dir/dependency-licences.json"
+  test -s "$report_dir/dependency-graph.json"
+  test -s "$report_dir/dependency-licences.json"
+  printf 'Licence reports: %s\n' "$report_dir"
+)
 ```
 
-Keep the reports with the PR evidence. Use distinct names for multiple projects or variants. [CI issue #16](https://github.com/AdamRiddick/strata/issues/16) will make the check mandatory and verify that each report covers the resolved graph. A failed restore or scan, missing report or package, unknown licence or unapproved licence blocks the change. Inventory non-NuGet dependencies separately. See the [fixture verification](dependency-assessment-verification.md) for the checks already run.
+The check prints a fresh report directory only after every step succeeds. Keep both reports from each successful run with the PR evidence. [CI issue #16](https://github.com/AdamRiddick/strata/issues/16) will make the check mandatory and verify that each report covers the resolved graph. A failed restore or scan, missing report or package, unknown licence or unapproved licence blocks the change. Inventory non-NuGet dependencies separately. See the [fixture verification](dependency-assessment-verification.md) for the checks already run.
 
 ## Handle exceptions
 
