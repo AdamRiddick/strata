@@ -14,4 +14,4 @@ Adopt the [dependency and licence policy](../dependency-policy.md). Review addit
 
 ## Consequences
 
-Repeatable restores and reports make dependency changes reviewable. The scanner covers NuGet and relies on package metadata, so reviewers must verify unclear terms and assess runtime images, bundled components and other tooling separately. [CI issue #16](https://github.com/AdamRiddick/strata/issues/16) will enforce the check on repository projects.
+Repeatable restores and reports make dependency changes reviewable. The scanner covers NuGet and relies on package metadata, so reviewers must verify unclear terms and assess runtime images, bundled components and other tooling separately. The [required CI check](../../CONTRIBUTING.md#required-checks-on-main) enforces the licence policy on repository projects.
