@@ -46,7 +46,7 @@ Keep the current plan and task list alongside the capability spec. Update or reg
 - Start a short-lived branch from current `main` for a bounded change. Use a descriptive branch name such as `docs/spec-kit-foundation`. Open a pull request against `main` that links the issues, approved artefacts and verification results. Preserve approvals and review findings in GitHub.
 - Reference partial work with `Refs #123`. For each issue the PR completes, use `Closes #123` in the description. The human approver verifies the issue’s acceptance criteria and required checks before merging into `main`, which closes the linked issue.
 - Write significant decisions in `docs/adr/` with status, context, decision and consequences. Check existing files and reserved IDs in the backlog. Use **Proposed** until a human approves, then **Accepted**. Link superseding decisions and keep earlier records.
-- Assess dependency compatibility under [ADR-002](docs/adr/002-licensing-strategy.md). Review changes for cross-organisation access, unsafe configuration handling and other risks applicable to the change. Add appropriate unit, integration or acceptance tests and include regression tests for defects where feasible.
+- Follow the [dependency and licence policy](docs/dependency-policy.md) when adding or upgrading dependencies. Review changes for cross-organisation access, unsafe configuration handling and other risks applicable to the change. Add appropriate unit, integration or acceptance tests and include regression tests for defects where feasible.
 - Update [EVIDENCE.md](EVIDENCE.md#maintaining-this-catalogue) when there is new evidence. Link the implementation and verification and use the catalogue's status definitions.
 
 ## Defects and failed checks

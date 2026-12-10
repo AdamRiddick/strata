@@ -112,7 +112,7 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Dynamic application security testing | Planned | — |
 | Software bill of materials | Planned | — |
 | Software supply chain security | Planned | — |
-| Dependency licence compliance | Planned | — |
+| Dependency licence compliance | Planned | [Policy and automated check](docs/dependency-policy.md), [fixture results](docs/dependency-assessment-verification.md) |
 
 ## Testing and quality assurance
 
