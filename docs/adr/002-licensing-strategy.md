@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed. The repository already carries the [Apache License 2.0](../../LICENSE).
+Accepted. The repository already carries the [Apache License 2.0](../../LICENSE).
 
 ## Context
 
