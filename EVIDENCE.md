@@ -155,7 +155,7 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Container distribution | Planned | — |
 | Automated dependency management | Planned | — |
 | Branch protection | Demonstrated | [Protect main ruleset](https://github.com/AdamRiddick/strata/rules/29195886), [merge policy](CONTRIBUTING.md#required-checks-on-main) |
-| Automated quality gates | Demonstrated | [Required check](CONTRIBUTING.md#required-checks-on-main), [CI workflow](.github/workflows/ci.yml) |
+| Automated quality gates | Demonstrated | [Required check](CONTRIBUTING.md#required-checks-on-main), [CI workflow](.github/workflows/ci.yml), [passing run](https://github.com/AdamRiddick/strata/actions/runs/48613047643), [formatting failure that blocked the PR](https://github.com/AdamRiddick/strata/actions/runs/48612792394) |
 | Deployment smoke testing | Planned | — |
 | Deployment health gates | Planned | — |
 | Rolling deployments | Planned | — |
