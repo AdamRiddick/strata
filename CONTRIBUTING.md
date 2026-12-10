@@ -29,7 +29,9 @@ Record approvals on the linked issue or pull request. `$speckit-clarify`, `$spec
 
 ## Updating a capability
 
-Keep the existing `specs/<capability>/spec.md` and edit the affected stories, requirements and acceptance scenarios. Avoid running `$speckit-specify` on the existing directory because its scaffolding step seeds `spec.md` from the template. Select the existing directory for downstream skills. In Bash, for example, launch `SPECIFY_FEATURE_DIRECTORY=specs/001-example codex` with the actual path substituted. Alternatively set `feature_directory` in the checkout-local `.specify/feature.json`. Changing the Git branch alone does not change this selection.
+For a new capability, start a fresh Codex session with `SPECIFY_FEATURE_DIRECTORY` unset (`env -u SPECIFY_FEATURE_DIRECTORY codex` in Bash). Let `$speckit-specify` choose a new directory. It seeds `spec.md` from the template and can overwrite an existing spec if pointed at its directory.
+
+For an existing capability, edit the affected stories, requirements and acceptance scenarios in its `spec.md`. Set `feature_directory` in the checkout-local `.specify/feature.json`, or launch Codex with `SPECIFY_FEATURE_DIRECTORY=specs/001-example codex` using the actual path. The environment variable overrides the saved pointer, and switching Git branches leaves both settings in place. Before planning, generating tasks or implementing, run `.specify/scripts/bash/check-prerequisites.sh --paths-only` in the session and confirm `FEATURE_DIR` matches the approved capability.
 
 Keep the current plan and task list alongside the capability spec. Update or regenerate them for the approved increment and check them against the revised specification. Earlier versions remain in Git. Core Spec Kit reports inconsistencies but leaves reconciliation to the contributor. See [upstream guidance on evolving specs](https://github.github.com/spec-kit/how-to/evolving-specs.html).
 
