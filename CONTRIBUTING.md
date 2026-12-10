@@ -18,7 +18,7 @@ If `specify` is outside your PATH, run `uv tool update-shell` and open a new she
 
 | Stage | Required work |
 | --- | --- |
-| Discover → Refine | A human owns priorities and milestones. Agents can research needs, propose stories, identify risks and refine acceptance criteria. Track the outcome, scope, acceptance criteria and milestone on a GitHub issue. Record decisions there or link to the authoritative document. |
+| Discover → Refine | A human owns priorities and milestones. Agents can research needs, propose stories, identify risks and refine acceptance criteria. Capture the outcome and constraints in a [capability issue](#capability-issues-and-specifications). |
 | Specify → Approve | For a new capability, use `$speckit-specify` to create `spec.md`. For an existing capability, update its living specification in place. Include user stories and verifiable acceptance scenarios. Obtain and record human approval of the revised contract before planning. |
 | Plan → Approve | Use `$speckit-plan` to develop `plan.md` and any necessary design artefacts. Identify tests, security and organisation isolation risks, deployment and rollback requirements, and significant decisions. Obtain and record human approval of the technical design and any new or amended ADRs before deriving implementation tasks. |
 | Tasks → Implement | Use `$speckit-tasks` to derive `tasks.md` from the approved scope. Check for contradictions across the artefacts. A single agent implements the increment with `$speckit-implement` or normal repository tools, including appropriate tests and documentation. Escalate changes to approved intent or design for renewed approval. |
@@ -27,17 +27,24 @@ If `specify` is outside your PATH, run `uv tool update-shell` and open a new she
 
 Record approvals on the linked issue or pull request. `$speckit-clarify`, `$speckit-checklist`, `$speckit-analyze` and `$speckit-converge` are optional aids. They can help resolve ambiguity, review requirements, find inconsistencies or check completeness. Human approvals, verification and separate review still apply.
 
-## Updating a capability
+## Capability issues and specifications
+
+Use the [Capability issue template](.github/ISSUE_TEMPLATE/capability.md) for one independently deliverable outcome. Give the issue a descriptive title without milestone prefixes or additional numbering, and assign it to the appropriate native GitHub milestone.
+
+After discovery and refinement, provide the issue and any linked specification to Spec Kit in Codex. Keep the issue focused on the objective, expected outcome and constraints. The capability spec holds detailed user stories and acceptance criteria. Keep the technical plan and implementation tasks in the corresponding Spec Kit artefacts.
 
 For a new capability, start a fresh Codex session with `SPECIFY_FEATURE_DIRECTORY` unset (`env -u SPECIFY_FEATURE_DIRECTORY codex` in Bash). Let `$speckit-specify` choose a new directory. It seeds `spec.md` from the template and can overwrite an existing spec if pointed at its directory.
 
 For an existing capability, edit the affected stories, requirements and acceptance scenarios in its `spec.md`. Set `feature_directory` in the checkout-local `.specify/feature.json`, or launch Codex with `SPECIFY_FEATURE_DIRECTORY=specs/001-example codex` using the actual path. The environment variable overrides the saved pointer, and switching Git branches leaves both settings in place. Before planning, generating tasks or implementing, run `.specify/scripts/bash/check-prerequisites.sh --paths-only` in the session and confirm `FEATURE_DIR` matches the approved capability.
+
+Link each originating GitHub issue from `spec.md`. Once the spec exists, link back to it in the issue’s **Specification** section. For a new spec, link to the draft during review and update the issue to point to the spec on `main` after merge.
 
 Keep the current plan and task list alongside the capability spec. Update or regenerate them for the approved increment and check them against the revised specification. Earlier versions remain in Git. Core Spec Kit reports inconsistencies but leaves reconciliation to the contributor. See [upstream guidance on evolving specs](https://github.github.com/spec-kit/how-to/evolving-specs.html).
 
 ## Branches, decisions and evidence
 
 - Start a short-lived branch from current `main` for a bounded change. Use a descriptive branch name such as `docs/spec-kit-foundation`. Open a pull request against `main` that links the issues, approved artefacts and verification results. Preserve approvals and review findings in GitHub.
+- Reference partial work with `Refs #123`. For each issue the PR completes, use `Closes #123` in the description. The human approver verifies the issue’s acceptance criteria and required checks before merging into `main`, which closes the linked issue.
 - Write significant decisions in `docs/adr/` with status, context, decision and consequences. Check existing files and reserved IDs in the backlog. Use **Proposed** until a human approves, then **Accepted**. Link superseding decisions and keep earlier records.
 - Assess dependency compatibility under [ADR-002](docs/adr/002-licensing-strategy.md). Review changes for cross-organisation access, unsafe configuration handling and other risks applicable to the change. Add appropriate unit, integration or acceptance tests and include regression tests for defects where feasible.
 - Update [EVIDENCE.md](EVIDENCE.md#maintaining-this-catalogue) when there is new evidence. Link the implementation and verification and use the catalogue's status definitions.
