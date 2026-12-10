@@ -28,7 +28,14 @@ Strata is for developers and operators of multi-tenant SaaS applications. It aim
 
 ## MVP scope
 
-The MVP will focus on safe tenant-aware configuration for self-hosted deployments. Managed hosting and multi-region operation are outside the proposed MVP scope. We plan to use Strata in our own applications to validate configuration delivery and operational workflows before a broader release.
+The MVP will support this workflow on a self-hosted Strata instance:
+
+1. An operator registers one application and environment with two tenants.
+2. The operator defines a typed configuration value, sets an environment default and overrides it for one tenant. Strata validates the values before the operator publishes an immutable revision.
+3. The application reads the published configuration through the API for each tenant. One tenant receives the override and the other inherits the default. The application can pick up the change without a redeploy.
+4. If the change causes a problem, the operator restores a previously published revision from history. Subsequent API reads return the restored values.
+
+Managed hosting and multi-region operation are outside the MVP scope. We plan to use Strata in our own applications to validate configuration delivery and operational workflows before a broader release.
 
 ## Development status
 
