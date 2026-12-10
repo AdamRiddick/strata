@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Strata quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      Configuration: Release
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      TESTINGPLATFORM_TELEMETRY_OPTOUT: '1'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Restore and audit NuGet dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/strata-evidence"
+          dotnet restore Strata.slnx --locked-mode -p:NuGetAudit=true -p:NuGetAuditMode=all -warnaserror \
+            2>&1 | tee "$RUNNER_TEMP/strata-evidence/restore.log"
+      - name: Check formatting
+        run: |
+          dotnet format Strata.slnx --verify-no-changes --no-restore \
+            2>&1 | tee "$RUNNER_TEMP/strata-evidence/format.log"
+      - name: Build and analyse
+        run: |
+          dotnet build Strata.slnx --no-restore --configuration Release \
+            2>&1 | tee "$RUNNER_TEMP/strata-evidence/build.log"
+      - name: Run unit, architecture and PostgreSQL tests
+        run: |
+          dotnet test --solution Strata.slnx --no-build --configuration Release \
+            2>&1 | tee "$RUNNER_TEMP/strata-evidence/tests.log"
+      - name: Check dependency licences
+        run: |
+          export STRATA_LICENCE_REPORT_DIR="$RUNNER_TEMP/strata-evidence/licences"
+          python3 - <<'PY' | xargs -0 sh scripts/check-dependency-licences.sh
+          import os
+          import sys
+          from xml.etree import ElementTree
+
+          for project in ElementTree.parse("Strata.slnx").iter("Project"):
+              sys.stdout.buffer.write(os.fsencode(project.attrib["Path"]) + b"\0")
+          PY
+      - name: Upload verification evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: strata-verification
+          path: ${{ runner.temp }}/strata-evidence
+          retention-days: 14

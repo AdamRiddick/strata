@@ -106,8 +106,8 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Encryption at rest | Planned | — |
 | Credential rotation | Planned | — |
 | Audit integrity | Planned | — |
-| Dependency vulnerability scanning | Planned | — |
-| Secret scanning | Planned | — |
+| Dependency vulnerability scanning | Demonstrated | [NuGet audit in CI](.github/workflows/ci.yml) |
+| Secret scanning | Demonstrated | [Repository secret scanning and push protection](CONTRIBUTING.md#required-checks-on-main) |
 | Static application security testing | Planned | — |
 | Dynamic application security testing | Planned | — |
 | Software bill of materials | Planned | — |
@@ -141,7 +141,7 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 
 | Practice | Status | Evidence |
 |---|---|---|
-| Continuous integration | Planned | — |
+| Continuous integration | Demonstrated | [CI workflow](.github/workflows/ci.yml) |
 | Continuous delivery | Planned | — |
 | Infrastructure as code | Planned | — |
 | Containerisation | Planned | — |
@@ -154,8 +154,8 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Package distribution | Planned | — |
 | Container distribution | Planned | — |
 | Automated dependency management | Planned | — |
-| Branch protection | Planned | — |
-| Automated quality gates | Planned | — |
+| Branch protection | Demonstrated | [Protect main ruleset](https://github.com/AdamRiddick/strata/rules/29195886), [merge policy](CONTRIBUTING.md#required-checks-on-main) |
+| Automated quality gates | Demonstrated | [Required check](CONTRIBUTING.md#required-checks-on-main), [CI workflow](.github/workflows/ci.yml), [passing run](https://github.com/AdamRiddick/strata/actions/runs/48613047643), [formatting failure that blocked the PR](https://github.com/AdamRiddick/strata/actions/runs/48612792394) |
 | Deployment smoke testing | Planned | — |
 | Deployment health gates | Planned | — |
 | Rolling deployments | Planned | — |

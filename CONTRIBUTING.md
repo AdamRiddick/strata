@@ -27,6 +27,12 @@ Keep unit tests grouped by feature and put dependency checks in the unit project
 
 Integration tests start disposable PostgreSQL 18 containers on available ports. Start a Docker-compatible engine and confirm that `docker info` reaches it before running the full suite.
 
+## Required checks on main
+
+The [Protect main ruleset](https://github.com/AdamRiddick/strata/rules/29195886) requires the branch to be up to date and the **Strata quality** check to pass in GitHub Actions. It requires a pull request, resolved review threads and linear history, with no bypass actors. The [CI workflow](.github/workflows/ci.yml) audits direct and transitive NuGet dependencies, checks formatting, builds with analysers, runs the full test suite and checks licences. It uploads the logs and licence reports as `strata-verification`. Repository secret scanning and push protection also run through GitHub's native controls.
+
+Record the independent agent review and human approval on the pull request before merging. GitHub's approval count is zero because the repository has a single maintainer with write access and GitHub excludes the pull request author from required approvals. Auto-merge is disabled. The maintainer controls the merge after reviewing the evidence and satisfying the ruleset.
+
 ## Spec Kit setup
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.11 or later, Git and the [Codex CLI](https://github.com/openai/codex). Use Bash for the checked-in scripts.
@@ -78,4 +84,4 @@ Keep the current plan and task list alongside the capability spec. Update or reg
 
 Log defects with expected behaviour, actual behaviour and reproduction evidence. If the approved contract still holds, fix the defect and verify the affected behaviour. If intent or significant design changes, return to the relevant approval step. Escalate conflicting requirements, security concerns or scope changes to a maintainer. Use a private reporting channel for sensitive details.
 
-CI, branch protection and automated deployment are planned in [#16](https://github.com/AdamRiddick/strata/issues/16), [#17](https://github.com/AdamRiddick/strata/issues/17) and [#20](https://github.com/AdamRiddick/strata/issues/20). Until they are available, record applicable local checks in the pull request and identify unavailable checks. When a check fails, diagnose and correct it before merging. If a rollout fails, stop progression, follow the approved recovery or rollback plan, verify service health and record the incident. Escalate failures you cannot resolve within scope.
+When a [required check](#required-checks-on-main) fails, use the workflow logs and artefacts to diagnose it, correct the cause and rerun the check before merging. Automated deployment is planned in [#20](https://github.com/AdamRiddick/strata/issues/20). If a rollout fails, stop progression, follow the approved recovery or rollback plan, verify service health and record the incident. Escalate failures you cannot resolve within scope.
