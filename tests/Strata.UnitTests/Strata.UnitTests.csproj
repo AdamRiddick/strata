@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <DispatchProject>../../src/Strata.Dispatch/Strata.Dispatch.csproj</DispatchProject>
     <OperationsProject>../../src/Strata.Operations/Strata.Operations.csproj</OperationsProject>
   </PropertyGroup>
   <ItemGroup>
@@ -13,6 +14,16 @@
     <ProjectReference Include="../../src/Strata.Api/Strata.Api.csproj" />
     <ProjectReference Include="$(OperationsProject)" />
   </ItemGroup>
+  <Target Name="IncludeDispatchDependencyGraph" AfterTargets="AssignTargetPaths">
+    <MSBuild Projects="$(DispatchProject)" Targets="GetResolvedDependencyGraph">
+      <Output TaskParameter="TargetOutputs" ItemName="_DispatchDependencyGraph" />
+    </MSBuild>
+    <ItemGroup>
+      <ContentWithTargetPath Include="@(_DispatchDependencyGraph)"
+                             TargetPath="Strata.Dispatch.project.assets.json"
+                             CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
   <Target Name="IncludeOperationsDependencyGraph" AfterTargets="AssignTargetPaths">
     <MSBuild Projects="$(OperationsProject)" Targets="GetResolvedDependencyGraph">
       <Output TaskParameter="TargetOutputs" ItemName="_OperationsDependencyGraph" />
