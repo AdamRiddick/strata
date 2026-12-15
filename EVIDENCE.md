@@ -25,8 +25,8 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Dependency inversion | Planned | — |
 | Dependency injection | Planned | — |
 | CQRS | Planned | — |
-| Mediator pattern | Planned | — |
-| Pipeline behaviours | Planned | — |
+| Mediator pattern | Planned | [Dispatch ADR](docs/adr/009-mediatr-dispatch-and-validation.md), [candidate package assessment](docs/dependency-assessment-verification.md#dispatch-and-validation-candidate) |
+| Pipeline behaviours | Planned | [Validation pipeline decision](docs/adr/009-mediatr-dispatch-and-validation.md#decision) |
 | Composition over inheritance | Planned | — |
 | Architecture fitness functions | Planned | — |
 | Architectural decision records | Planned | — |
