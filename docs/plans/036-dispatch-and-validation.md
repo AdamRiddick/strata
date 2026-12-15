@@ -1,6 +1,6 @@
 # #36 — Dispatch and validation implementation plan
 
-**Status** — Draft for human approval. [Issue #36](https://github.com/AdamRiddick/strata/issues/36) defines the scope. [ADR-009](../adr/009-mediatr-dispatch-and-validation.md) records the accepted decision.
+**Status** — Approved. [Issue #36](https://github.com/AdamRiddick/strata/issues/36) defines the scope. [ADR-009](../adr/009-mediatr-dispatch-and-validation.md) records the accepted decision.
 
 ## Design
 
