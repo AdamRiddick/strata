@@ -25,7 +25,10 @@ internal sealed class ValidationBehaviour<TRequest, TResponse>(
 
             foreach (var failure in result.Errors)
             {
-                errors.Add(registration.PublicErrors.TryGetValue(failure.ErrorCode, out var error) ? error : InvalidRequest);
+                var error = failure.ErrorCode is { } code && registration.PublicErrors.TryGetValue(code, out var publicError)
+                    ? publicError
+                    : InvalidRequest;
+                errors.Add(error);
             }
         }
 

@@ -83,8 +83,13 @@ internal sealed class FixtureQueryValidator : AbstractValidator<FixtureQuery>
     public FixtureQueryValidator(DispatchProbe probe)
     {
         RuleFor(request => request.Value)
-            .MustAsync((value, token) => DispatchFixtures.ValidateAsync(value, probe, token))
-            .WithMessage(DispatchFixtures.PrivateMessage + " {PropertyValue}");
+            .CustomAsync(async (value, context, token) =>
+            {
+                if (!await DispatchFixtures.ValidateAsync(value, probe, token))
+                {
+                    context.AddFailure($"{DispatchFixtures.PrivateMessage}: {value}");
+                }
+            });
     }
 }
 
