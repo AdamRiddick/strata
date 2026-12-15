@@ -56,6 +56,11 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Problem'
+                properties:
+                  status:
+                    const: 401
+                  title:
+                    const: Unauthorized
               example: {type: 'about:blank', title: Unauthorized, status: 401}
         '403':
           description: Valid delegated authentication with insufficient API permission
@@ -71,6 +76,11 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Problem'
+                properties:
+                  status:
+                    const: 403
+                  title:
+                    const: Forbidden
               example: {type: 'about:blank', title: Forbidden, status: 403}
         '503':
           description: Identity resolution temporarily unavailable
@@ -81,6 +91,11 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Problem'
+                properties:
+                  status:
+                    const: 503
+                  title:
+                    const: Service Unavailable
               example: {type: 'about:blank', title: Service Unavailable, status: 503}
         '500':
           description: Unexpected server failure
@@ -91,6 +106,11 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Problem'
+                properties:
+                  status:
+                    const: 500
+                  title:
+                    const: Internal Server Error
               example: {type: 'about:blank', title: Internal Server Error, status: 500}
 components:
   securitySchemes:

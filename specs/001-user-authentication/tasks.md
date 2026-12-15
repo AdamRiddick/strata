@@ -50,7 +50,7 @@
 **Independent test** Use signed fixtures through the host and live alternate-scope delegated tokens for both providers. Confirm the expected challenge and status, zero identity writes and protected work on denied calls, and no organisation grants from authentication.
 
 - [ ] T016 [P] [US3] Verify signed missing or invalid credential cases through the host in `tests/Strata.IntegrationTests/Identity/HumanUserAuthenticationTests.cs`, including ID and app-only tokens, bad signature, time, issuer, audience or client, unusable subject, ambiguous claims and metadata issuer mismatch.
-- [ ] T017 [P] [US3] Verify exact scope matching, valid delegated insufficient-scope `403`, sanitised challenges and Problem Details, absence of denied writes and lack of organisation grants in `tests/Strata.IntegrationTests/Identity/HumanUserPermissionTests.cs`.
+- [ ] T017 [P] [US3] Verify exact scope matching, valid delegated insufficient-scope `403`, sanitised challenges, Problem Details matching the HTTP status, absence of denied writes and lack of organisation grants in `tests/Strata.IntegrationTests/Identity/HumanUserPermissionTests.cs`.
 - [ ] T018 [US3] Run the real alternate-scope `403` checks on both providers and the machine-token rejection checks in `specs/001-user-authentication/quickstart.md`. Use the documented signed fixture if the Entra test tenant lacks M2M access and record the evidence distinction in `EVIDENCE.md`.
 
 ## Phase 6 — Verification and rollout
