@@ -38,14 +38,14 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Request validation | Planned | — |
 | Domain invariants | Planned | — |
 | Schema validation | Planned | — |
-| Standardised error handling | Planned | — |
-| API versioning | Planned | — |
-| OpenAPI contracts | Planned | — |
+| Standardised error handling | Planned | [Public API conventions](docs/adr/008-public-api-conventions.md) |
+| API versioning | Planned | [Public API conventions](docs/adr/008-public-api-conventions.md) |
+| OpenAPI contracts | Planned | [Public API conventions](docs/adr/008-public-api-conventions.md) |
 | Asynchronous programming | Planned | — |
 | Cancellation propagation | Planned | — |
 | Strongly typed configuration | Planned | — |
 | Pagination and filtering | Planned | — |
-| Conditional HTTP requests | Planned | — |
+| Conditional HTTP requests | Planned | [Public API conventions](docs/adr/008-public-api-conventions.md) |
 | Idempotency | Planned | — |
 | Rate limiting | Planned | — |
 | Backwards compatibility | Planned | — |
@@ -106,8 +106,8 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Encryption at rest | Planned | — |
 | Credential rotation | Planned | — |
 | Audit integrity | Planned | — |
-| Dependency vulnerability scanning | Planned | — |
-| Secret scanning | Planned | — |
+| Dependency vulnerability scanning | Demonstrated | [NuGet audit in CI](.github/workflows/ci.yml) |
+| Secret scanning | Demonstrated | [Repository secret scanning and push protection](CONTRIBUTING.md#required-checks-on-main) |
 | Static application security testing | Planned | — |
 | Dynamic application security testing | Planned | — |
 | Software bill of materials | Planned | — |
@@ -118,22 +118,22 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 
 | Practice | Status | Evidence |
 |---|---|---|
-| Unit testing | Planned | — |
+| Unit testing | Demonstrated | [Liveness behaviour test](tests/Strata.UnitTests/Operations/LivenessEndpointTests.cs), [test command](CONTRIBUTING.md#format-and-test) |
 | Test doubles and mocking | Planned | — |
-| Integration testing | Planned | — |
+| Integration testing | Demonstrated | [PostgreSQL transaction test](tests/Strata.IntegrationTests/Persistence/PostgreSqlTransactionTests.cs), [test command](CONTRIBUTING.md#format-and-test) |
 | API testing | Planned | — |
 | Behaviour-driven acceptance criteria | Planned | — |
 | Acceptance testing | Planned | — |
 | Contract testing | Planned | — |
 | End-to-end testing | Planned | — |
-| Architecture testing | Planned | — |
+| Architecture testing | Demonstrated | [Assembly and NuGet dependency checks](tests/Strata.UnitTests/Architecture/DependencyBoundaryTests.cs), [test command](CONTRIBUTING.md#format-and-test) |
 | Performance testing | Planned | — |
 | Microbenchmarking | Planned | — |
 | Mutation testing | Planned | — |
 | Property-based testing | Planned | — |
 | Resilience testing | Planned | — |
 | Regression testing | Planned | — |
-| Static code analysis | Planned | — |
+| Static code analysis | Demonstrated | [Build analysers](Directory.Build.props), [format rules](.editorconfig), [verification commands](CONTRIBUTING.md#format-and-test) |
 | Code coverage | Planned | — |
 | Accessibility testing | Planned | — |
 
@@ -141,7 +141,7 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 
 | Practice | Status | Evidence |
 |---|---|---|
-| Continuous integration | Planned | — |
+| Continuous integration | Demonstrated | [CI workflow](.github/workflows/ci.yml) |
 | Continuous delivery | Planned | — |
 | Infrastructure as code | Planned | — |
 | Containerisation | Planned | — |
@@ -154,8 +154,8 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Package distribution | Planned | — |
 | Container distribution | Planned | — |
 | Automated dependency management | Planned | — |
-| Branch protection | Planned | — |
-| Automated quality gates | Planned | — |
+| Branch protection | Demonstrated | [Protect main ruleset](https://github.com/AdamRiddick/strata/rules/29195886), [merge policy](CONTRIBUTING.md#required-checks-on-main) |
+| Automated quality gates | Demonstrated | [Required check](CONTRIBUTING.md#required-checks-on-main), [CI workflow](.github/workflows/ci.yml), [passing run](https://github.com/AdamRiddick/strata/actions/runs/48613047643), [formatting failure that blocked the PR](https://github.com/AdamRiddick/strata/actions/runs/48612792394) |
 | Deployment smoke testing | Planned | — |
 | Deployment health gates | Planned | — |
 | Rolling deployments | Planned | — |
@@ -210,7 +210,7 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Persistent agent instructions | Demonstrated | [Agent instructions](AGENTS.md), [Codex verification](docs/spec-kit-verification.md) |
 | Requirements engineering | Planned | — |
 | Requirements traceability | Planned | — |
-| Human-in-the-loop governance | Planned | — |
+| Human-in-the-loop governance | Planned | [Independent review and human decisions](CONTRIBUTING.md#independent-review-and-human-decisions), [end-to-end verification](https://github.com/AdamRiddick/strata/issues/23) |
 | Independent AI code review | Planned | — |
 | Incremental vertical slice delivery | Planned | — |
 | Technical debt management | Planned | — |

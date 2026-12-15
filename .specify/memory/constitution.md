@@ -4,7 +4,7 @@ These principles are mandatory. The [contribution workflow](../../CONTRIBUTING.m
 
 ## Core principles
 
-1. **Deliver vertical slices.** Organise work by feature and deliver increments that can be verified through their normal entry points. Keep feature boundaries explicit.
+1. **Deliver vertical slices.** Organise work by feature and deliver increments that can be verified through their normal entry points. Keep feature boundaries explicit. Public endpoints follow the [API conventions](../../docs/adr/008-public-api-conventions.md).
 2. **Work from approved specifications.** Use living capability specifications to guide agent-led delivery. A human approves intent, technical design and significant architectural decisions. An independent agent reviews the implementation.
 3. **Design for security and reliability.** Enforce organisation isolation across data and operations. Keep application-tenant scope explicit. Account for failure, recovery and safe handling of credentials and configuration data.
 4. **Verify changes and enforce quality gates.** Add or update automated tests appropriate to the risk. Run the required checks and record the results. Stop on failing checks or unresolved review findings. Keep `main` releasable.

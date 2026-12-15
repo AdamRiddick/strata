@@ -7,4 +7,5 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
+  <Target Name="GetResolvedDependencyGraph" Returns="$(ProjectAssetsFile)" />
 </Project>
