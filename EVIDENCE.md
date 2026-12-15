@@ -38,14 +38,14 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Request validation | Planned | — |
 | Domain invariants | Planned | — |
 | Schema validation | Planned | — |
-| Standardised error handling | Planned | — |
-| API versioning | Planned | — |
-| OpenAPI contracts | Planned | — |
+| Standardised error handling | Planned | [Public API conventions](docs/adr/008-public-api-conventions.md) |
+| API versioning | Planned | [Public API conventions](docs/adr/008-public-api-conventions.md) |
+| OpenAPI contracts | Planned | [Public API conventions](docs/adr/008-public-api-conventions.md) |
 | Asynchronous programming | Planned | — |
 | Cancellation propagation | Planned | — |
 | Strongly typed configuration | Planned | — |
 | Pagination and filtering | Planned | — |
-| Conditional HTTP requests | Planned | — |
+| Conditional HTTP requests | Planned | [Public API conventions](docs/adr/008-public-api-conventions.md) |
 | Idempotency | Planned | — |
 | Rate limiting | Planned | — |
 | Backwards compatibility | Planned | — |
