@@ -210,7 +210,7 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Persistent agent instructions | Demonstrated | [Agent instructions](AGENTS.md), [Codex verification](docs/spec-kit-verification.md) |
 | Requirements engineering | Planned | — |
 | Requirements traceability | Planned | — |
-| Human-in-the-loop governance | Planned | — |
+| Human-in-the-loop governance | Planned | [Independent review and human decisions](CONTRIBUTING.md#independent-review-and-human-decisions), [end-to-end verification](https://github.com/AdamRiddick/strata/issues/23) |
 | Independent AI code review | Planned | — |
 | Incremental vertical slice delivery | Planned | — |
 | Technical debt management | Planned | — |
