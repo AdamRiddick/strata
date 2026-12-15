@@ -1,0 +1,131 @@
+openapi: 3.1.0
+info:
+  title: Strata user authentication
+  version: 1.0.0
+paths:
+  /api/v1/users/me:
+    post:
+      operationId: establishCurrentUser
+      summary: Establish or resolve the current Strata user
+      description: >
+        Accepts a delegated human-user access token with the deployment's
+        configured permission for this operation. The caller identity comes
+        from the token. Send no body. Retrying for the same verified
+        issuer and subject returns the existing GUID.
+      security:
+        - delegatedBearer: []
+      responses:
+        '201':
+          description: Current user created and committed
+          headers:
+            Location:
+              required: true
+              description: Caller-relative URI of the created user
+              schema:
+                type: string
+                const: /api/v1/users/me
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUser'
+        '200':
+          description: Existing current user resolved
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUser'
+        '401':
+          description: Missing or invalid authentication
+          headers:
+            WWW-Authenticate:
+              required: true
+              description: Bare challenge for missing credentials. Use invalid_token for invalid credentials.
+              schema:
+                type: string
+                enum:
+                  - Bearer
+                  - 'Bearer error="invalid_token"'
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example: {type: 'about:blank', title: Unauthorized, status: 401}
+        '403':
+          description: Valid delegated authentication with insufficient API permission
+          headers:
+            WWW-Authenticate:
+              required: true
+              schema:
+                type: string
+                const: 'Bearer error="insufficient_scope"'
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example: {type: 'about:blank', title: Forbidden, status: 403}
+        '503':
+          description: Identity resolution temporarily unavailable
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example: {type: 'about:blank', title: Service Unavailable, status: 503}
+        '500':
+          description: Unexpected server failure
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example: {type: 'about:blank', title: Internal Server Error, status: 500}
+components:
+  securitySchemes:
+    delegatedBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        OAuth 2.0 delegated access token for a verified human user from the
+        configured issuer. The deployment maps the dedicated API permission.
+  headers:
+    NoStore:
+      required: true
+      schema:
+        type: string
+        const: no-store
+  schemas:
+    CurrentUser:
+      type: object
+      additionalProperties: false
+      required: [userId]
+      properties:
+        userId:
+          type: string
+          format: uuid
+    Problem:
+      type: object
+      additionalProperties: false
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+          const: 'about:blank'
+        title:
+          type: string
+        status:
+          type: integer
+          enum: [401, 403, 503, 500]

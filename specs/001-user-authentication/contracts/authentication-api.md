@@ -1,16 +1,20 @@
 # Authentication API contract
 
-## Current user
+**Status** Awaiting human approval of the ADR-008 reconciliation.
 
-The current-user operation serves the documented first-use journey and lets a returning caller confirm their Strata identity. `GET /users/me` is a candidate. The first eligible call durably records the association, so [#30](https://github.com/AdamRiddick/strata/issues/30) must settle whether that write is incidental to a safe read or requires an explicit state-changing method. Confirm method, route, versioning, Problem Details and OpenAPI conventions before product implementation. [HTTP safe methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.1)
+## Establish the current user
 
-Send an OAuth 2.0 delegated access token as `Authorization: Bearer <access-token>`. The deployment grants a dedicated permission for the current-user read, proposed as `strata.user`. The provider-specific requested scope can include a resource prefix. The API checks the configured permission as an exact granted value.
+`POST /api/v1/users/me` establishes the Strata identity for the authenticated caller or resolves their existing identity. It is the first protected call in the documented registration journey. Creating the association is a durable business change, so the client requests it explicitly with POST. The operation derives the identity from the verified bearer token and takes no request body, caller-selected identifier or organisation context. Retrying for the same issuer and subject is safe because the identity pair is unique. The operation grants no organisation access. [ADR-008](../../../docs/adr/008-public-api-conventions.md) · [HTTP POST semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.3)
+
+Send a delegated OAuth 2.0 access token as `Authorization: Bearer <access-token>`. The API checks the exact configured permission, proposed as `strata.user`, after validating the token and human-user profile. The scope a client requests can carry a provider-specific resource prefix. The [OpenAPI contract](authentication-api.openapi.yaml) defines the request security and responses.
 
 | Response | Contract |
 | --- | --- |
-| `200 OK` | Returns JSON of the form `{"userId":"3f07bd44-d112-4d28-baa7-b3cb7c5a30dd"}`. The first eligible call establishes the mapping. Future eligible calls for the same pair return the original GUID. Use `Cache-Control: no-store`. |
-| `401 Unauthorized` | For missing or invalid authentication, including ID or app-only tokens. Use a Bearer challenge, with `invalid_token` for an invalid token. |
-| `403 Forbidden` | A verified delegated human user lacks the required API permission. Use the Bearer `insufficient_scope` error. |
-| `503 Service Unavailable` | Identity resolution is temporarily unavailable. The request does not return an identity or proceed to protected work. A later eligible retry is safe. |
+| `201 Created` | The request created and committed the association. Return JSON such as `{"userId":"3f07bd44-d112-4d28-baa7-b3cb7c5a30dd"}` and `Location: /api/v1/users/me` to identify the caller-relative resource. This increment exposes no GET operation for it. |
+| `200 OK` | The association already exists. Return the same JSON shape with its existing GUID. This covers a repeat call, a concurrent caller that did not create the association, and a retry after a committed response was lost. |
+| `401 Unauthorized` | Authentication is missing or invalid. Send `WWW-Authenticate: Bearer` when missing, or `WWW-Authenticate: Bearer error="invalid_token"` when invalid. |
+| `403 Forbidden` | A verified delegated user lacks the required API permission. Send `WWW-Authenticate: Bearer error="insufficient_scope"`. |
+| `503 Service Unavailable` | Identity resolution is temporarily unavailable. Return no GUID. If the storage outcome is uncertain, a valid retry resolves any mapping that committed before the failure. |
+| `500 Internal Server Error` | An unexpected server error occurred. Return no GUID or diagnostic details. |
 
-Authentication and API-permission denials reveal no token or claim details, create no identity, and disclose no protected data. Disable framework-generated bearer error descriptions and emit only the specified challenge fields. If the storage outcome is uncertain, a retry resolves any mapping that committed before the failure. An unexpected failure uses the standard server-error contract. Adopt the approved problem-details and API versioning conventions before publishing the OpenAPI contract. The current-user endpoint grants no organisation access. The existing process liveness endpoint remains unauthenticated. [Bearer challenge and error semantics](https://www.rfc-editor.org/rfc/rfc6750.html#section-3.1)
+All listed responses use `Cache-Control: no-store`. Errors use RFC 9457 `application/problem+json` with `type: about:blank`, the standard status title and the matching numeric status. The HTTP status and bearer challenge carry the client-visible distinctions. Suppress framework-generated bearer descriptions and omit sensitive details from both headers and bodies. Authentication and permission denials create no association and disclose no protected data. `/health/live` remains unauthenticated and outside this versioned contract. [Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html#section-4.2.1) · [Bearer challenges](https://www.rfc-editor.org/rfc/rfc6750.html#section-3.1)

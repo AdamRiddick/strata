@@ -14,9 +14,9 @@ The ordered pair `(issuer, subject)` is unique. Compare exact strings without ca
 
 ## Resolution and recovery
 
-1. After credential and API permission checks, look up the verified pair on the writer. An existing row resolves its GUID.
-2. For an absent pair, attempt an insert at READ COMMITTED using a parameterised statement scoped to the pair's unique constraint. Return the GUID after durability is established.
-3. On a pair conflict, perform a separate read on the writer at READ COMMITTED and return the winning GUID. A separate statement sees the committed winner. Other failures propagate without executing the protected operation.
+1. After credential and API permission checks, look up the verified pair on the writer. An existing row resolves its GUID as an existing association.
+2. For an absent pair, attempt an insert at READ COMMITTED using a parameterised statement scoped to the pair's unique constraint. Return the GUID as a newly created association after durability is established.
+3. On a pair conflict, perform a separate read on the writer at READ COMMITTED and return the winning GUID as an existing association. A separate statement sees the committed winner. Other failures propagate without executing the protected operation.
 4. A failure before commit leaves no partial row. A valid retry after recovery inserts the row if absent or resolves the committed winner. Concurrent eligible calls resolve the same GUID. No provisioning success is reported until resolution is durable.
 
 The first migration adds the table and its constraints. Rolling a binary back retains the table and rows. Provider or resource identity remapping and user deletion are outside this design.
