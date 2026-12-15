@@ -18,4 +18,8 @@ These checks cover the assessed fixture graph and live database connectivity. Ap
 
 On 15 December 2026, a disposable `net10.0` project on SDK 10.0.405 restored exact references to [MediatR 12.5.0](https://www.nuget.org/packages/MediatR/12.5.0) and [FluentValidation 12.2.0](https://www.nuget.org/packages/FluentValidation/12.2.0) from NuGet.org. The lock file also resolved MediatR.Contracts 2.0.1 and Microsoft.Extensions.DependencyInjection.Abstractions 8.0.0. Exact package manifests declared Apache-2.0 for the first three packages and MIT for the DI abstractions.
 
-Locked restore with `NuGetAuditMode=all` and warnings as errors passed, as did the [licence check](dependency-policy.md#check-automatically). NuGet.org reported no known vulnerabilities in that four-package graph. Recheck the actual solution graph at adoption. Dispatch, validation and cancellation verification belongs to the [implementation of #36](https://github.com/AdamRiddick/strata/issues/36).
+Locked restore with `NuGetAuditMode=all` and warnings as errors passed, as did the [licence check](dependency-policy.md#check-automatically). NuGet.org reported no known vulnerabilities in that four-package graph.
+
+## Dispatch and validation adoption
+
+The [adapter lock file](../src/Strata.Dispatch.MediatR/packages.lock.json) resolves the same four packages. The [ASP.NET Core host lock file](../src/Strata.Api/packages.lock.json) resolves the three Apache-2.0 packages and uses the framework's DI abstractions. The locked solution restore with NuGet Audit and warnings as errors passed, and the licence check passed for all six projects. The [implementation PR](https://github.com/AdamRiddick/strata/pull/39) records the verification runs.

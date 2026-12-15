@@ -1,6 +1,8 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Strata.Api/Strata.Api.csproj" />
+    <Project Path="src/Strata.Dispatch/Strata.Dispatch.csproj" />
+    <Project Path="src/Strata.Dispatch.MediatR/Strata.Dispatch.MediatR.csproj" />
     <Project Path="src/Strata.Operations/Strata.Operations.csproj" />
   </Folder>
   <Folder Name="/tests/">

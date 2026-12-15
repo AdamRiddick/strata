@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Strata.Dispatch/Strata.Dispatch.csproj" />
+    <PackageReference Include="MediatR" Version="[12.5.0]" />
+    <PackageReference Include="FluentValidation" Version="[12.2.0]" />
+  </ItemGroup>
+</Project>

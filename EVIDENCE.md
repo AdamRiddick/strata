@@ -25,8 +25,8 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 | Dependency inversion | Planned | — |
 | Dependency injection | Planned | — |
 | CQRS | Planned | — |
-| Mediator pattern | Planned | [Dispatch ADR](docs/adr/009-mediatr-dispatch-and-validation.md), [candidate package assessment](docs/dependency-assessment-verification.md#dispatch-and-validation-candidate) |
-| Pipeline behaviours | Planned | [Validation pipeline decision](docs/adr/009-mediatr-dispatch-and-validation.md#decision) |
+| Mediator pattern | Demonstrated | [Dispatch adapter](src/Strata.Dispatch.MediatR/MediatRDispatcher.cs), [dispatch and registration tests](tests/Strata.UnitTests/Dispatch/DispatchTests.cs), [actual package assessment](docs/dependency-assessment-verification.md#dispatch-and-validation-adoption) |
+| Pipeline behaviours | Demonstrated | [Validation behaviour](src/Strata.Dispatch.MediatR/ValidationBehaviour.cs), [handler short-circuit tests](tests/Strata.UnitTests/Dispatch/DispatchTests.cs) |
 | Composition over inheritance | Planned | — |
 | Architecture fitness functions | Planned | — |
 | Architectural decision records | Planned | — |
@@ -35,14 +35,14 @@ The [initial commit](https://github.com/AdamRiddick/strata/commit/8f785fa4ddec9d
 
 | Practice | Status | Evidence |
 |---|---|---|
-| Request validation | Planned | — |
+| Request validation | Demonstrated | [Command and query validation](tests/Strata.UnitTests/Dispatch/DispatchTests.cs), [HTTP test fixture](tests/Strata.UnitTests/Dispatch/DispatchHttpTests.cs) |
 | Domain invariants | Planned | — |
 | Schema validation | Planned | — |
 | Standardised error handling | Planned | [Public API conventions](docs/adr/008-public-api-conventions.md) |
 | API versioning | Planned | [Public API conventions](docs/adr/008-public-api-conventions.md) |
 | OpenAPI contracts | Planned | [Public API conventions](docs/adr/008-public-api-conventions.md) |
 | Asynchronous programming | Planned | — |
-| Cancellation propagation | Planned | — |
+| Cancellation propagation | Demonstrated | [Dispatch cancellation](tests/Strata.UnitTests/Dispatch/DispatchTests.cs), [server-observed request abort](tests/Strata.UnitTests/Dispatch/DispatchHttpTests.cs) |
 | Strongly typed configuration | Planned | — |
 | Pagination and filtering | Planned | — |
 | Conditional HTTP requests | Planned | [Public API conventions](docs/adr/008-public-api-conventions.md) |

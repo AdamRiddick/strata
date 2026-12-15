@@ -6,6 +6,7 @@
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../Strata.Dispatch.MediatR/Strata.Dispatch.MediatR.csproj" />
     <ProjectReference Include="../Strata.Operations/Strata.Operations.csproj" />
   </ItemGroup>
 </Project>
